@@ -47,6 +47,20 @@ section dl:not(.grupos) dd{font-size:clamp(34px,3.6vw,52px);font-weight:800;lett
 .moviles img{width:calc(50% - 11px);border-radius:clamp(20px,2.6vw,36px);border:clamp(5px,.6vw,8px) solid #0c0a18;box-shadow:0 30px 60px #1a104f8c}
 .moviles img:last-child{margin-top:70px}
 
+.analisis{background:#fff;padding-block:clamp(64px,8vw,120px)}
+.analisis .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px 8%;align-items:start}
+.analisis h2+p{margin-top:24px;max-width:32em}
+.analisis .grupos>div{grid-template-columns:7.5em minmax(0,1fr);gap:4px 20px}
+figure h3+p{margin-top:8px}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px;font-size:16px}
+.leyenda span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:9px;vertical-align:-1px;background:var(--c)}
+.a{--c:#8a8276}.b{--c:#e2480c}
+.barras{display:grid;gap:22px;margin-top:26px}
+.barras p{font-weight:700;margin-bottom:6px}
+.barras div div{display:flex;align-items:center;gap:10px;margin-top:2px;font-size:16px;line-height:1.35}
+.barras i{height:20px;border-radius:0 4px 4px 0;background:var(--c)}
+.fuente{margin-top:26px;font-size:15px;color:#5c5650;max-width:42em}
+
 .claro{padding-block:clamp(64px,8vw,120px)}
 .claro h2:not(:first-child){margin-top:clamp(72px,9vw,130px)}
 article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px 7%;margin-top:clamp(36px,4vw,60px)}
@@ -67,7 +81,7 @@ body{font-size:17px}
 .portada{min-height:800px}
 .saludo{margin-block:26px auto}.saludo>p:not(.acciones){margin-top:18px}.acciones{margin-top:18px}
 .chern>img{height:74vw;object-position:50% 50%}.chern .ancho{margin-top:-14px}
-.chern .ancho,.ciclo .ancho,article,.grupos>div{grid-template-columns:minmax(0,1fr)}
+.chern .ancho,.ciclo .ancho,.analisis .ancho,article,.grupos>div{grid-template-columns:minmax(0,1fr)}
 .ciclo .ancho{gap:44px}.moviles{gap:14px}.moviles img{width:calc(50% - 7px)}.moviles img:last-child{margin-top:36px}
 }
 @media(max-width:380px){nav{font-size:15px;gap:14px}}

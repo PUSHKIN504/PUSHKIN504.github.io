@@ -1,6 +1,9 @@
 import { build } from 'esbuild'; import { writeFileSync, mkdirSync } from 'node:fs'; import { comun as c, es, en } from './src/textos.mjs';
 const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const datos = d => `<dl>${d.map(([n, t]) => `<div><dt>${x(t)}</dt><dd>${x(n)}</dd></div>`).join('')}</dl>`;
+const aciertos = [[1, 45.3, 46.7], [2, 64.6, 65.5], [3, 76.5, 77.5], [5, 88.5, 89.7]]; // CycleSense, results/external_utah.json: declared_hitN y hitN
+const grafico = t => `<figure><figcaption><h3>${x(t.t)}</h3><p>${x(t.eje)}</p><p class="leyenda"><span class="a">${t.a}</span><span class="b">${t.b}</span></p></figcaption>
+<div class="barras">${aciertos.map(([d, a, b]) => `<div><p>${t.m(d)}</p><div><i class="a" style="width:calc((100% - 5em)*${a / 100})"></i><span>${t.n(a)}</span></div><div><i class="b" style="width:calc((100% - 5em)*${b / 100})"></i><b>${t.n(b)}</b></div></div>`).join('')}</div><p class="fuente">${x(t.f)}</p></figure>`;
 const pagina = (t, b, otra) => `<!doctype html>
 <html lang="${t.lang}">
 <head>
@@ -20,7 +23,7 @@ const pagina = (t, b, otra) => `<!doctype html>
 <canvas aria-hidden="true"></canvas>
 <nav><a href="#proyectos">${t.nav[0]}</a><a href="#experiencia">${t.nav[1]}</a><a href="#contacto">${t.nav[2]}</a><a class="idioma" href="${otra}" lang="${t.lang === 'es' ? 'en' : 'es'}">${t.otro}</a></nav>
 <div class="saludo"><h1>${c.nombre}</h1><p>${x(t.intro)}</p><p class="acciones"><a class="boton" href="#proyectos">${t.ver}</a><a href="mailto:${c.correo}">${t.escribir}</a></p></div>
-<p class="pista"><span class="fino">${t.pista}</span><span class="tactil">${t.pistaTactil}</span></p>
+<p class="pista" aria-live="polite" data-lista="${x(t.lista)}"><span class="fino">${t.pista}</span><span class="tactil">${t.pistaTactil}</span></p>
 </header>
 <main>
 <section class="chern" id="proyectos">
@@ -31,6 +34,7 @@ const pagina = (t, b, otra) => `<!doctype html>
 <div><h2>${t.ciclo.h}</h2><p>${x(t.ciclo.p)}</p><p class="tec">${t.ciclo.t}</p>${datos(t.ciclo.d)}<p class="acciones"><a class="boton" href="https://pushkin504.github.io/cyclesense-web/demo/">${t.demo}</a><a href="https://pushkin504.github.io/cyclesense-web/">${t.abrir}</a></p><p class="nota">${x(t.ciclo.nota)}</p></div>
 <div class="moviles"><img src="${b}img/cyclesense-prediccion.webp" width="780" height="1688" loading="lazy" alt="${x(t.ciclo.alt1)}"><img src="${b}img/cyclesense-fases.webp" width="780" height="1688" loading="lazy" alt="${x(t.ciclo.alt2)}"></div>
 </div></section>
+<section class="analisis"><div class="ancho"><div><h2>${t.ana.h}</h2><p>${x(t.ana.p)}</p><dl class="grupos">${t.ana.d.map(([a, d]) => `<div><dt>${a}</dt><dd>${x(d)}</dd></div>`).join('')}</dl></div>${grafico(t.ana)}</div></section>
 <section class="claro" id="experiencia"><div class="ancho">
 <h2>${t.exp}</h2>
 ${t.trabajos.map(j => `<article><div><h3>${j.e}</h3><p>${j.f}</p></div><ul>${j.l.map(i => `<li>${x(i)}</li>`).join('')}</ul></article>`).join('\n')}
