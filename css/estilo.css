@@ -62,7 +62,7 @@ footer h2+p{margin-top:18px;font-size:20px}
 .correo{display:inline-block;font-size:clamp(24px,4.4vw,60px);font-weight:800;letter-spacing:-.035em;line-height:1.15;margin-block:26px 18px;text-decoration-thickness:3px}
 footer p:last-child{font-weight:600}footer p:last-child a{display:inline-block;padding-block:10px}
 
-@media(max-width:819px){
+@media(max-width:999px){
 body{font-size:17px}
 .portada{min-height:800px}
 .saludo{margin-block:26px auto}.saludo>p:not(.acciones){margin-top:18px}.acciones{margin-top:18px}

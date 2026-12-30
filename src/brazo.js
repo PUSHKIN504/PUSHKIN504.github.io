@@ -80,7 +80,7 @@ export function brazo(lienzo, portada) {
   // Encuadre: a la derecha del texto en pantallas anchas, debajo en las estrechas
   let ancho = 1, alto = 1, movil = false;
   function medir() {
-    ancho = portada.clientWidth; alto = portada.clientHeight; movil = ancho < 820;
+    ancho = portada.clientWidth; alto = portada.clientHeight; movil = ancho < 1000;
     render.setPixelRatio(Math.min(devicePixelRatio, 2)); render.setSize(ancho, alto, false);
     cam.aspect = ancho / alto; cam.position.set(0, 3.7, movil ? 21 : 15.5); cam.lookAt(0, movil ? 4.4 : 2.55, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     const w = 2 * Math.tan(cam.fov * Math.PI / 360) * cam.position.z * cam.aspect;
