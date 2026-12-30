@@ -1,0 +1,13 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "construir": "node construir.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
